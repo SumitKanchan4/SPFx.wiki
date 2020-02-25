@@ -12,8 +12,7 @@ let lstOps:SPListOperations = new SPListOperations(spHttpClient, webUrl, logSour
   - **spHttpClient**: object to query SharePoint
   - **webUrl**: Url on which site query needs to be executed
   - **logSource**: Logging can be found under same category
-### Return
- - **SPListOperation** object
+### Return type: `SPListOperation`
 ***
 ## getListBytitle()
 - This method returns the list details based on the title passed
@@ -23,11 +22,37 @@ let listData = await listOps.getListByTitle("Sample");
 ```
 ### Parameter
  - **Title**: Title of the target list
-### Return
+### Return Type: `IListGet`
 ```sh
 {
  ok: boolean,     // If the query execution is ok
  exists: boolean, // If the list already exists
- details?:any,    // Details of the created/existing list
- error?: Error    // Error if it occured
+ details?:any,    // Details of the created/existing list, will be undefined in case of error
+ error?: Error    // Error if it occured, will be undefined in case of success
 }
+```
+***
+## createList()
+- This method returns the list details based on the title passed
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let listData = await listOps.createList({ allowContentTypes: true, allowFolder: true, baseTemplate: BaseTemplate.GenericList, description: `this is the sample list`, title: `sample` });
+```
+### Parameter
+ - **title**: Title of the target list
+ - **allowContentTypes**: Do you want to allow Content Types
+ - **allowFolder**: Do you want to allow create Folder
+ - **baseTemplate**: Base template of the list of Type `BaseTemplate`
+ - **description**: Description of the list
+
+### Return Type: `IListGet`
+
+```sh
+{
+ ok: boolean,     // If the query execution is ok
+ exists: boolean, // If the list already exists
+ details?:any,    // Details of the created/existing list, will be undefined in case of error
+ error?: Error    // Error if it occured, will be undefined in case of success
+}
+```
+***
