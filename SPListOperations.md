@@ -14,7 +14,7 @@ let lstOps:SPListOperations = new SPListOperations(spHttpClient, webUrl, logSour
   - **logSource**: Logging can be found under same category
 ### Return type: `SPListOperation`
 ***
-## getListBytitle()
+## `getListBytitle()`
 - This method returns the list details based on the title passed
 ```sh
 let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
@@ -32,7 +32,7 @@ let listData = await listOps.getListByTitle("Sample");
 }
 ```
 ***
-## createList()
+## `createList()`
 - This method returns the list details based on the title passed
 ```sh
 let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
@@ -53,6 +53,68 @@ let listData = await listOps.createList({ allowContentTypes: true, allowFolder: 
  exists: boolean, // If the list already exists
  details?:any,    // Details of the created/existing list, will be undefined in case of error
  error?: Error    // Error if it occured, will be undefined in case of success
+}
+```
+***
+## `getListItemsByQuery()`
+- This method returns the list items based on the query
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let listData = await listOps.getListItemsByQuery('Sample','?$select=title');
+```
+### Parameter
+ - **title**: Title of the target list
+ - **query**: Query on which basis items will be retreived
+
+### Return Type: `IListItemsResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error
+ error?: Error,      // Error if it occured, will be undefined in case of success
+ nextLink?: string   // next link for the query, if it is returned
+}
+```
+***
+## `getListItemByID()`
+- This method returns the list item based on the item id
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let listData = await listOps.getListItemsByQuery('Sample','2');
+```
+### Parameter
+ - **title**: Title of the target list
+ - **ID**: Item id which needs to be retreived
+
+### Return Type: `IListItemResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any,       // result , undefined in case of an error
+ error?: Error,      // Error if it occured, undefined in case of success
+}
+```
+***
+## `getListItems()`
+- This method returns the list items based on the query
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let listData = await listOps.getListItems('Sample',10);
+```
+### Parameter
+ - **title**: Title of the target list
+ - **Row Count**: No. of items to be retreived
+
+### Return Type: `IListItemsResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error
+ error?: Error,      // Error if it occured, will be undefined in case of success
+ nextLink?: string   // next link for the query, if it is returned
 }
 ```
 ***
