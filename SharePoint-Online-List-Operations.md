@@ -1,5 +1,13 @@
-# SPFx List Operations
-In this I will explain the methods and their use in the **SPListOperations Class**
+# SharePoint Online List Operations
+In this I will explain the methods and their use in the **SPListOperations Class**.
+To install the package do
+```sh
+> npm i spfxhelper
+```
+And then import the following in the code file
+```sh
+import { SPListOperations } from 'spfxhelper';
+```
 
 ## `getInstance()`
 - This method was earlier used to create the object of the class as then singleton was implemented. 
@@ -115,6 +123,105 @@ let listData = await listOps.getListItems('Sample',10);
  result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error
  error?: Error,      // Error if it occured, will be undefined in case of success
  nextLink?: string   // next link for the query, if it is returned
+}
+```
+***
+## `createListItem()`
+- This method creates the list item
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.createListItem("Sample", [{ fieldName: 'Title', fieldValue: 'Title' }]);
+```
+### Parameter
+ - **title**: Title of the target list
+ - **Item values**: Array of Field name and Field Value
+
+### Return Type: `IListItemResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any,       // result , undefined in case of an error
+ error?: Error,      // Error if it occured, will be undefined in case of success
+}
+```
+***
+## `createFolderInDocLib()`
+- This method creates the folder in the document library
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.createFolderInDocLib("Shared Documents", "Test SPFx");
+```
+### Parameter
+ - **title**: Internal name of the target document library
+ - **Folder Name**: Name of the folder
+
+### Return Type: `IListItemResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any,       // result , undefined in case of an error
+ error?: Error,      // Error if it occured, will be undefined in case of success
+}
+```
+***
+## `createFolderInList()`
+- This method creates the folder in the list
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.createFolderInList("Sample", "Test SPFx");
+```
+### Parameter
+ - **title**: Internal name of the target list
+ - **Folder Name**: Name of the folder
+
+### Return Type: `IListItemResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any,       // result , undefined in case of an error
+ error?: Error,      // Error if it occured, will be undefined in case of success
+}
+```
+***
+## `updateListItem()`
+- This method updates the list item
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.updateListItem("Sample", 2, [{ fieldName: 'Title', fieldValue: 'Title New' }]);
+```
+### Parameter
+ - **title**: Internal name of the target list
+ - **Item Id**: ID of the item that needs to be updated
+ - **Item Values**: Array of field values that needs to be updated
+
+### Return Type: `IListItemResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any,       // result , undefined in case of an error
+ error?: Error,      // Error if it occured, will be undefined in case of success
+}
+```
+***
+## `getListMetadata()`
+- This method returns the request object for the creation of the list
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.getListMetadata({ title: 'Sample', allowContentTypes: false, allowFolder: true, baseTemplate: BaseTemplate.GenericList, description: 'This is the sample list' }]);
+```
+### Parameter
+ - **lstDetail**: Details of the list that needs to be created
+
+### Return Type: `ISPPostRequest`
+
+```sh
+{
+ url: string,        // url 
+ body: string,       // payload of the request
 }
 ```
 ***
