@@ -90,7 +90,7 @@ import { "CLASS_NAME" } from 'spfxhelper';
 | [**getParameterValue**](https://github.com/SumitKanchan4/SPFx/wiki/Core-Operations#getParameterValue) | returns the parameter value from URL |
 | [**isEmptyString**](https://github.com/SumitKanchan4/SPFx/wiki/Core-Operations#isemptystring) | checks for the string emptiness |
 | [**isNull**](https://github.com/SumitKanchan4/SPFx/wiki/Core-Operations#isNull) | check for the object null |
-
+***
 ### SPLogger
 >*This class has been removed from the library. Instead use the OOB class [Log](https://docs.microsoft.com/en-us/javascript/api/sp-core-library/log?view=sp-typescript-latest) in sp-core-library.*
 
@@ -104,8 +104,9 @@ static info(source: string, message: string, scope?: ServiceScope): void;
 static verbose(source: string, message: string, scope?: ServiceScope): void;
 static warn(source: string, message: string, scope?: ServiceScope): void;
 ```
+***
 
->Do share how I can improve this library, so it can help all the SharePoint community
+> Do share how I can improve this library, so it can help all the SharePoint community
 
 
 
@@ -114,4 +115,4 @@ Happy Coding
 
 *#SharePointWidgets #MicrosoftSharePoint*
 
-Sumit Kanchan
+**Sumit Kanchan**
