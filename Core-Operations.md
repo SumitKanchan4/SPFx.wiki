@@ -6,13 +6,13 @@ To install the package do
 ```
 And then import the following in the code file
 ```sh
-import { SPListOperations } from 'spfxhelper';
+import { SPCore } from 'spfxhelper';
 ```
 > In this class all methods are static and wraps most of the Microsoft OOB methods.
 
 ## `isEmptyString()`
 - This method checks if the current string is a non-empty string, which includes undefined, null , "" etc..
-- 
+
 ```sh
  SPCore.isEmptyString("YOUR STRING");
 ```
@@ -22,7 +22,7 @@ import { SPListOperations } from 'spfxhelper';
 ***
 ## `isNull()`
 - This method checks if current object is null or undefined
-- 
+
 ```sh
  SPCore.isNull(obj);
 ```
