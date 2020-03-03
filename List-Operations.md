@@ -225,3 +225,60 @@ let items = await listOps.getListMetadata({ title: 'Sample', allowContentTypes: 
 }
 ```
 ***
+## `getListsDetailsByBaseTemplateID()`
+- This method returns the lists with the matching base template
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.getListsDetailsByBaseTemplateID(BaseTemplate.GenericList);
+```
+### Parameter
+ - **baseTemplate**: Base Template of the list of type enum 'BaseTemplate'
+
+### Return Type: `ISPBaseResponse`
+
+```sh
+{
+ result: any,        // result from the query, will be an array of items
+ ok: boolean,        // response from the query
+ error: Error        // Error object if any occurred else undefined
+}
+```
+***
+## `getViewsByList()`
+- This method returns the views created in a list
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.getViewsByList("Sample");
+```
+### Parameter
+ - **listTitle**: Title of the list
+
+### Return Type: `ISPBaseResponse`
+
+```sh
+{
+ result: any,        // result from the query, will be an array of items
+ ok: boolean,        // response from the query
+ error: Error        // Error object if any occurred else undefined
+}
+```
+***
+## `getContentTypesByList()`
+- This method returns the content types associated with a list
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.getContentTypesByList("Sample");
+```
+### Parameter
+ - **listTitle**: Title of the list
+
+### Return Type: `ISPBaseResponse`
+
+```sh
+{
+ result: any,        // result from the query, will be an array of items
+ ok: boolean,        // response from the query
+ error: Error        // Error object if any occurred else undefined
+}
+```
+***
