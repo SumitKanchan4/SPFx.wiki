@@ -1,5 +1,5 @@
 # SharePoint Online List Operations
-In this I will explain the methods and their use in the **SPListOperations Class**.
+In this, I will explain the methods and their use in the **SPListOperations Class**.
 To install the package do
 ```sh
 > npm i spfxhelper
@@ -11,7 +11,7 @@ import { SPListOperations } from 'spfxhelper';
 
 ## `getInstance()`
 - This method was earlier used to create the object of the class as then singleton was implemented. 
-- Now that has been removed and this method does not hold much meening as it now just creates a new object. Instead you can use the *new* for the same
+- Now that has been removed and this method does not hold much meaning as it now just creates a new object. Instead, you can use the *new* for the same
 ```sh
 let lstOps:SPListOperations = SPListOperations.getInstance(spHttpClient, webUrl, logSource);
 let lstOps:SPListOperations = new SPListOperations(spHttpClient, webUrl, logSource);
@@ -36,7 +36,7 @@ let listData = await listOps.getListByTitle("Sample");
  ok: boolean,     // If the query execution is ok
  exists: boolean, // If the list already exists
  details?:any,    // Details of the created/existing list, will be undefined in case of error
- error?: Error    // Error if it occured, will be undefined in case of success
+ error?: Error    // Error if it occurred, will be undefined in case of success
 }
 ```
 ***
@@ -72,7 +72,7 @@ let listData = await listOps.getListItemsByQuery('Sample','?$select=title');
 ```
 ### Parameter
  - **title**: Title of the target list
- - **query**: Query on which basis items will be retreived
+ - **query**: Query on which basis items will be retrieved
 
 ### Return Type: `IListItemsResponse`
 
@@ -80,7 +80,28 @@ let listData = await listOps.getListItemsByQuery('Sample','?$select=title');
 {
  ok: boolean,        // If the query execution is ok
  result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error
- error?: Error,      // Error if it occured, will be undefined in case of success
+ error?: Error,      // Error if it occurred, will be undefined in case of success
+ nextLink?: string   // next link for the query, if it is returned
+}
+```
+***
+***
+## `getListItemsByNextLink()`
+- This method returns the results based on the 'nextLink' retrieved from the previous query. Can be utilized while retreiving all items recursively
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let listData = await listOps.getListItemsByNextLink('<NEXT LINK>');
+```
+### Parameter
+ - **nextLink**: 'nextLink' retrieved from the previous query
+
+### Return Type: `IListItemsResponse`
+
+```sh
+{
+ ok: boolean,        // If the query execution is ok
+ result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error
+ error?: Error,      // Error if it occurred, will be undefined in case of success
  nextLink?: string   // next link for the query, if it is returned
 }
 ```
@@ -93,15 +114,15 @@ let listData = await listOps.getListItemsByQuery('Sample','2');
 ```
 ### Parameter
  - **title**: Title of the target list
- - **ID**: Item id which needs to be retreived
+ - **ID**: Item id which needs to be retrieved
 
 ### Return Type: `IListItemResponse`
 
 ```sh
 {
  ok: boolean,        // If the query execution is ok
- result?: any,       // result , undefined in case of an error
- error?: Error,      // Error if it occured, undefined in case of success
+ result?: any,       // result, undefined in case of an error.
+ error?: Error,      // Error if it occurred, undefined in case of success
 }
 ```
 ***
@@ -113,15 +134,15 @@ let listData = await listOps.getListItems('Sample',10);
 ```
 ### Parameter
  - **title**: Title of the target list
- - **Row Count**: No. of items to be retreived
+ - **Row Count**: No. of items to be retrieved
 
 ### Return Type: `IListItemsResponse`
 
 ```sh
 {
  ok: boolean,        // If the query execution is ok
- result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error
- error?: Error,      // Error if it occured, will be undefined in case of success
+ result?: any[],      // result array (expecting that this will return multiple items, undefined in case of an error.
+ error?: Error,      // Error if it occurred, will be undefined in case of success
  nextLink?: string   // next link for the query, if it is returned
 }
 ```
@@ -141,8 +162,8 @@ let items = await listOps.createListItem("Sample", [{ fieldName: 'Title', fieldV
 ```sh
 {
  ok: boolean,        // If the query execution is ok
- result?: any,       // result , undefined in case of an error
- error?: Error,      // Error if it occured, will be undefined in case of success
+ result?: any,       // result, undefined in case of an error.
+ error?: Error,      // Error if it occurred, will be undefined in case of success
 }
 ```
 ***
@@ -161,8 +182,8 @@ let items = await listOps.createFolderInDocLib("Shared Documents", "Test SPFx");
 ```sh
 {
  ok: boolean,        // If the query execution is ok
- result?: any,       // result , undefined in case of an error
- error?: Error,      // Error if it occured, will be undefined in case of success
+ result?: any,       // result, undefined in case of an error.
+ error?: Error,      // Error if it occurs, will be undefined in case of success
 }
 ```
 ***
@@ -180,9 +201,9 @@ let items = await listOps.createFolderInList("Sample", "Test SPFx");
 
 ```sh
 {
- ok: boolean,        // If the query execution is ok
- result?: any,       // result , undefined in case of an error
- error?: Error,      // Error if it occured, will be undefined in case of success
+ ok: boolean,        // If the query execution is ok.
+ result?: any,       // result, undefined in case of an error.
+ error?: Error,      // Error if it occurs, will be undefined in case of success.
 }
 ```
 ***
@@ -201,9 +222,9 @@ let items = await listOps.updateListItem("Sample", 2, [{ fieldName: 'Title', fie
 
 ```sh
 {
- ok: boolean,        // If the query execution is ok
- result?: any,       // result , undefined in case of an error
- error?: Error,      // Error if it occured, will be undefined in case of success
+ ok: boolean,        // If the query execution is ok.
+ result?: any,       // result, undefined in case of an error.
+ error?: Error,      // Error if it occurs, will be undefined in case of success.
 }
 ```
 ***
@@ -253,11 +274,30 @@ let items = await listOps.getViewsByList("Sample");
 ### Parameter
  - **listTitle**: Title of the list
 
-### Return Type: `ISPBaseResponse`
+### Return Type: `IListViews`
 
 ```sh
 {
- result: any,        // result from the query, will be an array of items
+ views: any[],        // result from the query, will be an array of items
+ ok: boolean,        // response from the query
+ error: Error        // Error object if any occurred else undefined
+}
+```
+***
+## `getDefaultView()`
+- This method returns the default view of a list
+```sh
+let listOps: SPListOperations = new SPListOperations(this.props.spHttpClient, this.props.weburl, "SPFX");
+let items = await listOps.getDefaultView("Sample");
+```
+### Parameter
+ - **listTitle**: Title of the list
+
+### Return Type: `IListViews`
+
+```sh
+{
+ views: any,        // result from the query, will be a single object
  ok: boolean,        // response from the query
  error: Error        // Error object if any occurred else undefined
 }
